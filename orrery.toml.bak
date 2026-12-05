@@ -1,0 +1,9 @@
+#[authorization.networks]
+#"192.168.1.134" = "viewer"
+
+[setup]
+log_cleanup = true
+
+[authorization.keys]
+viewer=["layerlock"]
+operator=["homeassistant"]
