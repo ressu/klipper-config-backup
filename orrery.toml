@@ -1,0 +1,11 @@
+[update_manager.aldis]
+type = "archive"
+github = "mjonuschat/aldis"
+asset = "aldis-{arch}-linux.tar.xz"
+checksums = "SHA256SUMS"
+format = "tar.xz"
+wrapper_folders = 1
+path = "~/aldis"
+preflight = ["aldis", "--version"]
+managed_services = ["aldis"]
+install = true
