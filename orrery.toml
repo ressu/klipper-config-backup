@@ -7,3 +7,7 @@ checksums = "SHA256SUMS"
 path = "~/aldis"
 preflight = ["--version"]
 managed_services = ["aldis"]
+
+[authorization.keys]
+viewer=["layerlock"]
+operator=["homeassistant"]
