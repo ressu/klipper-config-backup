@@ -28,6 +28,7 @@ files.
 | [`features/beeper.cfg`](features/beeper.cfg) | [on shared](https://github.com/ressu/klipper-config-backup/blob/shared/features/beeper.cfg) |
 | [`macros/adaptive_purge.cfg`](macros/adaptive_purge.cfg) | [on shared](https://github.com/ressu/klipper-config-backup/blob/shared/macros/adaptive_purge.cfg) |
 | [`macros/squiggly_purge.cfg`](macros/squiggly_purge.cfg) | [on shared](https://github.com/ressu/klipper-config-backup/blob/shared/macros/squiggly_purge.cfg) |
+| [`orrery.toml`](orrery.toml) | [on shared](https://github.com/ressu/klipper-config-backup/blob/shared/orrery.toml) |
 
 To see the status of each file, run this on the printer:
 
