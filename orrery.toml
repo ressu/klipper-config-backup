@@ -1,3 +1,19 @@
+[setup]
+log_cleanup = true
+
+[authorization]
+trusted_proxies = ["127.0.0.1"]
+
+[authorization.keys]
+viewer=["layerlock"]
+operator=["homeassistant"]
+
+[authorization.proxy_login]
+header = "X-Forwarded-User"
+
+[authorization.users]
+admin = ["ressu"]
+
 [update_manager.aldis]
 type = "executable"
 channel = "stable"
@@ -8,6 +24,3 @@ path = "~/aldis"
 preflight = ["--version"]
 managed_services = ["aldis"]
 
-[authorization.keys]
-viewer=["layerlock"]
-operator=["homeassistant"]
