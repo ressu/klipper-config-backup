@@ -25,6 +25,9 @@
     "mainsail.cfg": {
       "base": "a3028ad3fdf7d8a5ec5fbf5edfd27a4dd954a19b"
     },
+    "orrery.toml": {
+      "base": "788ad789e876fdb8e26051abd536b7cae8ba4314"
+    },
     "stealthburner_leds.cfg": {
       "base": "3567a39dab781a83d3b482cdc4131a5987292da4"
     },
