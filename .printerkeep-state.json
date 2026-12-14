@@ -12,6 +12,9 @@
     },
     "macros/temperature.cfg": {
       "base": "993879ccf1c7b6fc7a64a71550ed402c47d90cbe"
+    },
+    "orrery.toml": {
+      "base": "788ad789e876fdb8e26051abd536b7cae8ba4314"
     }
   }
 }

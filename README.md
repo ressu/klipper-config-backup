@@ -22,6 +22,7 @@ files.
 | [`macros/spoolman.cfg`](macros/spoolman.cfg) | [on shared](https://github.com/ressu/klipper-config-backup/blob/shared/macros/spoolman.cfg) |
 | [`macros/reset.cfg`](macros/reset.cfg) | [on shared](https://github.com/ressu/klipper-config-backup/blob/shared/macros/reset.cfg) |
 | [`macros/temperature.cfg`](macros/temperature.cfg) | [on shared](https://github.com/ressu/klipper-config-backup/blob/shared/macros/temperature.cfg) |
+| [`orrery.toml`](orrery.toml) | [on shared](https://github.com/ressu/klipper-config-backup/blob/shared/orrery.toml) |
 
 To see the status of each file, run this on the printer:
 
