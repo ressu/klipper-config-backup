@@ -1,0 +1,26 @@
+[setup]
+log_cleanup = true
+
+[authorization]
+trusted_proxies = ["127.0.0.1"]
+
+[authorization.keys]
+viewer=["layerlock"]
+operator=["homeassistant"]
+
+[authorization.proxy_login]
+header = "X-Forwarded-User"
+
+[authorization.users]
+admin = ["ressu"]
+
+[update_manager.aldis]
+type = "executable"
+channel = "stable"
+repo = "mjonuschat/aldis"
+asset = "aldis-{arch}-linux"
+checksums = "SHA256SUMS"
+path = "~/aldis"
+preflight = ["--version"]
+managed_services = ["aldis"]
+
