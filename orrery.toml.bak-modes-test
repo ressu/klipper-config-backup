@@ -1,0 +1,158 @@
+[setup]
+log_cleanup = true
+
+[authorization]
+trusted_proxies = ["127.0.0.1"]
+
+[authorization.keys]
+viewer=["layerlock"]
+operator=["homeassistant", "orcaslicer"]
+
+[authorization.proxy_login]
+header = "X-Forwarded-User"
+
+[lighting.controller.funpanel]
+backend = "wled"
+host = "192.168.1.127"
+matrix = [32, 8]
+segments = { icon = [0, 0, 8, 8], info = [8, 0, 32, 8] }
+
+[lighting.scene.disconnected]
+on = "disconnected"
+brightness = 6
+transition = "1s"
+"funpanel.icon" = { type = "icon", icon = "alert", color = "#553300" }
+"funpanel.info" = { type = "text", text = "OFFLINE", color = "#553300" }
+
+[lighting.scene.standby]
+on = "standby"
+"funpanel" = { type = "wled_preset", preset = 6 }
+
+[lighting.scene.ready]
+on = "ready"
+brightness = 15
+transition = "1.5s"
+"funpanel.icon" = { type = "icon", icon = "check", color = "#00aa88" }
+"funpanel.info" = { type = "text", text = "READY", color = "#00aa88" }
+
+[lighting.scene.homing]
+on = "homing"
+brightness = 27
+transition = "0s"
+"funpanel.icon" = { type = "icon", icon = "home", color = "#00aaff" }
+"funpanel.info" = { type = "homing_axes" }
+
+[lighting.scene.heating_bed]
+on = "heating[heater_bed]"
+priority = 60
+brightness = 27
+transition = "1s"
+"funpanel.icon" = { type = "icon", icon = "flame", color = "#ff4400" }
+"funpanel.info" = { type = "text", text = "{heater_bed.temp}/{heater_bed.target}", color = "#ffaa00" }
+
+[lighting.scene.heating_hotend]
+on = "heating[extruder]"
+priority = 65
+brightness = 27
+transition = "1s"
+"funpanel.icon" = { type = "icon", icon = "flame", color = "#ff6600" }
+"funpanel.info" = { type = "text", text = "{extruder.temp}/{extruder.target}", color = "#ffcc44" }
+
+[lighting.scene.printing_progress]
+on = "printing"
+brightness = 27
+transition = "1s"
+duration = "8s"
+next = "printing_eta"
+"funpanel.icon" = { type = "icon", icon = "play", color = "#00cc66" }
+"funpanel.info" = { type = "text", text = "{progress}%", color = "#ffffff" }
+
+[lighting.scene.printing_eta]
+brightness = 27
+transition = "1s"
+duration = "8s"
+next = "printing_remaining"
+"funpanel.icon" = { type = "icon", icon = "play", color = "#00cc66" }
+"funpanel.info" = { type = "text", text = "{eta}", color = "#88ddff" }
+
+[lighting.scene.printing_remaining]
+brightness = 27
+transition = "1s"
+duration = "8s"
+next = "printing_layer"
+"funpanel.icon" = { type = "icon", icon = "play", color = "#00cc66" }
+"funpanel.info" = { type = "text", text = "{time_remaining}", color = "#aaffaa" }
+
+[lighting.scene.printing_layer]
+brightness = 27
+transition = "1s"
+duration = "8s"
+next = "printing_progress"
+"funpanel.icon" = { type = "icon", icon = "play", color = "#00cc66" }
+"funpanel.info" = { type = "text", text = "{layer}/{total_layers}", color = "#cccccc" }
+
+[lighting.scene.paused]
+on = "paused"
+brightness = 27
+transition = "500ms"
+"funpanel.icon" = { type = "icon", icon = "pause", color = "#ffaa00" }
+"funpanel.info" = { type = "text", text = "PAUSE", color = "#ffaa00" }
+
+[lighting.scene.complete]
+on = "complete"
+brightness = 27
+transition = "1s"
+duration = "2m"
+next = "standby"
+"funpanel.icon" = { type = "icon", icon = "check", color = "#00cc66" }
+"funpanel.info" = { type = "text", text = "DONE", color = "#00cc66" }
+
+[lighting.scene.cancelled]
+on = "cancelled"
+brightness = 20
+transition = "500ms"
+duration = "30s"
+next = "standby"
+"funpanel.icon" = { type = "icon", icon = "alert", color = "#ff6600" }
+"funpanel.info" = { type = "text", text = "CANCEL", color = "#ff6600" }
+
+[lighting.scene.error]
+on = "error"
+brightness = 36
+transition = "0s"
+"funpanel.icon" = { type = "icon", icon = "alert", color = "#ff0000", period = "1s" }
+"funpanel.info" = { type = "text", text = "ERROR", color = "#ff0000" }
+
+[lighting.scene.heatsoak]
+brightness = 24
+transition = "1s"
+"funpanel.icon" = { type = "icon", icon = "flame", color = "#ff4400" }
+"funpanel.info" = { type = "text", text = "SOAK", color = "#ff8800" }
+
+[lighting.scene.leveling]
+brightness = 27
+transition = "500ms"
+"funpanel.icon" = { type = "icon", icon = "home", color = "#aa44ff" }
+"funpanel.info" = { type = "text", text = "QGL", color = "#aa44ff" }
+
+[lighting.scene.meshing]
+brightness = 27
+transition = "500ms"
+"funpanel.icon" = { type = "icon", icon = "home", color = "#00aaff" }
+"funpanel.info" = { type = "text", text = "MESH", color = "#00aaff" }
+
+[lighting.scene.purging]
+brightness = 27
+transition = "500ms"
+"funpanel.icon" = { type = "icon", icon = "play", color = "#00cc66" }
+"funpanel.info" = { type = "text", text = "PURGE", color = "#00cc66" }
+
+[update_manager.aldis]
+type = "executable"
+channel = "stable"
+repo = "mjonuschat/aldis"
+asset = "aldis-{arch}-linux"
+checksums = "SHA256SUMS"
+path = "~/aldis"
+preflight = ["--version"]
+managed_services = ["aldis"]
